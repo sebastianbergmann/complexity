@@ -41,6 +41,14 @@ final class CalculatorTest extends TestCase
         $this->assertSame(14, $result[0]->cyclomaticComplexity());
     }
 
+    public function testCalculatesCyclomaticComplexityOfEnumMethodInSourceFile(): void
+    {
+        $result = (new Calculator)->calculateForSourceFile(__DIR__ . '/../_fixture/ExampleEnum.php')->asArray();
+
+        $this->assertSame('SebastianBergmann\Complexity\TestFixture\ExampleEnum::method', $result[0]->name());
+        $this->assertSame(14, $result[0]->cyclomaticComplexity());
+    }
+
     public function testCalculatesCyclomaticComplexityOfFunctionInSourceFile(): void
     {
         $result = (new Calculator)->calculateForSourceFile(__DIR__ . '/../_fixture/example_function.php')->asArray();
