@@ -14,7 +14,7 @@ All notable changes are documented in this file using the [Keep a CHANGELOG](htt
 
 * This component is no longer supported on PHP 8.3
 
-## [5.0.1] - 2026-MM-DD
+## [5.0.1] - 2026-12-15
 
 ### Fixed
 
@@ -98,7 +98,7 @@ All notable changes are documented in this file using the [Keep a CHANGELOG](htt
 
 [6.0.1]: https://github.com/sebastianbergmann/complexity/compare/6.0.0...main
 [6.0.0]: https://github.com/sebastianbergmann/complexity/compare/5.0...6.0.0
-[5.0.1]: https://github.com/sebastianbergmann/complexity/compare/5.0.0...5.0
+[5.0.1]: https://github.com/sebastianbergmann/complexity/compare/5.0.0...5.0.1
 [5.0.0]: https://github.com/sebastianbergmann/complexity/compare/4.0...5.0.0
 [4.0.1]: https://github.com/sebastianbergmann/complexity/compare/4.0.0...4.0.1
 [4.0.0]: https://github.com/sebastianbergmann/complexity/compare/3.2...4.0.0
