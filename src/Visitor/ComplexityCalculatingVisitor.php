@@ -16,6 +16,7 @@ use PhpParser\Node\Expr\New_;
 use PhpParser\Node\Stmt;
 use PhpParser\Node\Stmt\Class_;
 use PhpParser\Node\Stmt\ClassMethod;
+use PhpParser\Node\Stmt\Enum_;
 use PhpParser\Node\Stmt\Function_;
 use PhpParser\Node\Stmt\Interface_;
 use PhpParser\Node\Stmt\Trait_;
@@ -103,7 +104,7 @@ final class ComplexityCalculatingVisitor extends NodeVisitorAbstract
     {
         $parent = $node->getAttribute('parent');
 
-        assert($parent instanceof Class_ || $parent instanceof Trait_);
+        assert($parent instanceof Class_ || $parent instanceof Enum_ || $parent instanceof Trait_);
 
         if ($parent->getAttribute('parent') instanceof New_) {
             return 'anonymous class';
