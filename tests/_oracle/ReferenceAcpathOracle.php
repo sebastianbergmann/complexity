@@ -66,7 +66,11 @@ use PhpParser\Node\Stmt\While_;
  * brute force according to Definition 2: a path from the entry node to an
  * exit node that does not traverse any arc more than once. By Theorem 2, for
  * controlled function bodies this count equals ACPATH, so any disagreement
- * with AcpathCalculator is a defect in one of the two implementations.
+ * with AcpathCalculator has to be explained: by a defect in one of the two
+ * implementations, by a deliberate deviation from the paper, by a different
+ * model of a PHP construct, or, for do-while loops, by a different control
+ * flow graph (see buildDoWhile()). The known disagreements are listed in
+ * AcpathCalculatorDifferentialTest::knownDivergenceProvider().
  *
  * The counting is exponential in the worst case (Theorem 1); this class is a
  * test oracle for small functions, not a production calculator.
@@ -379,7 +383,12 @@ final class ReferenceAcpathOracle
 
     /**
      * eq. (25): the body is the entry; the guard's true outcome is a back
-     * arc to the body which no acyclic path can cross.
+     * arc to the body. An acyclic path can cross it and continue through the
+     * body on arcs that it has not used yet.
+     *
+     * Equation (45) counts the paths of a different graph, which enters the
+     * loop at a node of its own, see
+     * ReferenceAcpathOracleTest::doWhileProvider().
      */
     private function buildDoWhile(Do_ $stmt, int $t): int
     {

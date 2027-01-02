@@ -75,18 +75,22 @@ final class ReferenceAcpathOracleTest extends TestCase
     }
 
     /**
-     * The paper's (hand-written) Example 4 claims 3, 2, and 3 acyclic paths
-     * for these do-while variants. Those claims appear to contradict the
-     * paper's own Definitions 2 and 3: counting arc-distinct paths on the
-     * reference CFG yields 5, 7, and 5, because a path may fall through the
-     * body, evaluate the guard to true, and traverse the body a second time
-     * on the arcs the first traversal did not use. For the continue variant
-     * the paper's value even seems to contradict a semantic reading:
-     * `do { if ($a) continue; ... } while ($c)` with $a true and $c false
-     * terminates without looping, a path Example 4 does not list. Equation
-     * (45) drops continue paths and body re-entry accordingly, so ACPATH as
-     * defined appears to undercount these. See ReferenceAcpathOracle for the
-     * discussion.
+     * The paper's (hand-written) Example 4 gives 3, 2, and 3 acyclic paths
+     * for the break, continue, and return variants of this do-while loop. The
+     * oracle counts 5, 7, and 5, because it uses a different control flow graph.
+     *
+     * The oracle builds the graph of the printed equation (25), which enters
+     * the loop at its body and lets `continue` lead to the guard. On this
+     * graph, a path may fall through the body, evaluate the guard to true, and
+     * traverse the body a second time on the arcs the first traversal did not
+     * use.
+     *
+     * Example 4 and equation (45) count the paths of a graph that enters the
+     * loop at a node of its own, to which both `continue` and the back arc
+     * lead. A path that returns to this node ends there, because the arc from
+     * it to the body has already been used. On this graph, the oracle counts
+     * 3, 2, and 3 as well. An execution that reaches the guard through
+     * `continue` and then leaves the loop is not counted.
      *
      * @return array<string, array{0: string, 1: int}>
      */

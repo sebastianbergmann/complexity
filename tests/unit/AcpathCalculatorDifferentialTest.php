@@ -26,8 +26,8 @@ use PHPUnit\Framework\TestCase;
  *
  * By Theorem 2 of arXiv:1610.07914v4, ACPATH equals the number of acyclic
  * paths in the reference CFG for controlled function bodies, so calculator
- * and oracle must agree wherever the calculator follows the paper and the
- * paper is internally consistent.
+ * and oracle must agree wherever the calculator follows the paper and both
+ * are based on the same control flow graph.
  *
  * Divergences are pinned in their own data provider with both current
  * values, so that a change to either implementation surfaces here and the
@@ -105,10 +105,12 @@ final class AcpathCalculatorDifferentialTest extends TestCase
      * semantics of the paper. Both current values are pinned so that any
      * change to either side is surfaced by this test. Categories:
      *
-     * (A) Potential paper defect inherited by the calculator: equation (45)
-     *     seems to drop continue paths and body re-entry in do-while loops
-     *     (the paper's Example 4 appears inconsistent with its own
-     *     Definitions 2 and 3).
+     * (A) Different control flow graphs for do-while loops: the oracle builds
+     *     the graph of the paper's printed equation (25), which enters the
+     *     loop at its body. Equation (45), which the calculator implements,
+     *     counts the paths of a graph that enters the loop at a node of its
+     *     own, to which both `continue` and the back arc lead. See
+     *     ReferenceAcpathOracleTest::doWhileProvider().
      * (B) Deliberate calculator deviation: double-traversal of loop guards
      *     that are comparisons/other operators uses tf = p instead of the
      *     paper's Table 5 (which yields 0 and, e.g., ACPATH 1 for

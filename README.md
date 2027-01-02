@@ -118,9 +118,13 @@ Because the expected values in a test suite are only as trustworthy as whoever c
 The oracle reproduces all of the paper's machine-generated examples (Appendix B) exactly.
 Where calculator and oracle disagree, the divergence is pinned in the differential test with both values, together with its cause:
 
-* A potential defect in the paper, which the calculator inherits:
-  Equation (45) of the paper seems to drop `continue` paths and body re-entry paths in `do-while` loops: for `do { if ($a) continue; } while ($c);` it yields 1, although two executions terminate without traversing any loop back arc, which appears to contradict the paper's Theorem 2.
-  The calculator follows the published equation.
+* Two different control flow graphs for `do-while` loops in the paper:
+  The printed equation (25), from which the oracle builds its graph, enters the loop at its body and lets `continue` lead to the condition.
+  Equation (45), which the calculator implements, counts the paths of a graph that enters the loop at a node of its own, to which both `continue` and the back arc lead.
+  An acyclic path that returns to this node ends there, because the arc from it to the body has already been used.
+  For `do { if ($a) continue; } while ($c);`, the calculator therefore yields 1 and the oracle yields 4.
+  With the second graph, the oracle agrees with the calculator for this loop and for all three variants of the paper's Example 4.
+  An execution that reaches the condition through `continue` and then leaves the loop is not counted by the calculator.
 * A deliberate deviation from the paper:
   For loop guards such as `while ($i < 10)`, Table 5 of the paper yields ACPATH 1, because the comparison's operand arcs cannot be traversed twice.
   The calculator counts 2 (loop skipped, loop entered once), which better matches the intuition of testing effort.
