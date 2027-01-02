@@ -2,6 +2,12 @@
 
 All notable changes are documented in this file using the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## [7.0.0] - 2027-02-05
+
+### Removed
+
+* This component is no longer supported on PHP 8.4
+
 ## [6.0.1] - 2026-12-15
 
 ### Fixed
@@ -96,6 +102,7 @@ All notable changes are documented in this file using the [Keep a CHANGELOG](htt
 
 * Initial release
 
+[7.0.0]: https://github.com/sebastianbergmann/complexity/compare/6.0...main
 [6.0.1]: https://github.com/sebastianbergmann/complexity/compare/6.0.0...6.0.1
 [6.0.0]: https://github.com/sebastianbergmann/complexity/compare/5.0...6.0.0
 [5.0.1]: https://github.com/sebastianbergmann/complexity/compare/5.0.0...5.0.1
