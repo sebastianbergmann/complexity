@@ -19,6 +19,7 @@
     "prefer-stable": true,
     "require": {
         "php": ">=8.5.12",
+        "ext-mbstring": "*",
         "nikic/php-parser": "^5.10.0"
     },
     "require-dev": {
@@ -34,6 +35,11 @@
     "autoload": {
         "classmap": [
             "src/"
+        ]
+    },
+    "autoload-dev": {
+        "classmap": [
+            "tests/_oracle/"
         ]
     },
     "extra": {
