@@ -51,7 +51,12 @@ final class AcpathControlFlowDotVisitor
                 $attrs[] = 'style=dashed';
             }
 
-            $attrStr = $attrs !== [] ? ' [' . implode(', ', $attrs) . ']' : '';
+            $attrStr = '';
+
+            if ($attrs !== []) {
+                $attrStr = ' [' . implode(', ', $attrs) . ']';
+            }
+
             $dot .= "    {$from} -> {$to}{$attrStr};\n";
         }
 

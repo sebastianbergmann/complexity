@@ -115,7 +115,12 @@ final class AcpathPathEnumerationDotVisitor
                 $attrs[]  = sprintf('penwidth=%.1f', $penwidth);
             }
 
-            $attrStr = $attrs !== [] ? ' [' . implode(', ', $attrs) . ']' : '';
+            $attrStr = '';
+
+            if ($attrs !== []) {
+                $attrStr = ' [' . implode(', ', $attrs) . ']';
+            }
+
             $dot .= "    {$from} -> {$to}{$attrStr};\n";
         }
 

@@ -29,7 +29,7 @@ final class ComplexityTest extends TestCase
 
     public function testHasAcpath(): void
     {
-        $this->assertSame(5, (new Complexity('Foo::bar', 1, 5))->acpath());
+        $this->assertSame(5, new Complexity('Foo::bar', 1, 5)->acpath());
     }
 
     public function testCanBeFunction(): void

@@ -135,7 +135,12 @@ final class AcpathControlFlowGraph
         }
 
         if ($stmt instanceof Return_) {
-            $label  = $stmt->expr !== null ? 'return ' . $this->prettyPrint($stmt->expr) : 'return';
+            $label = 'return';
+
+            if ($stmt->expr !== null) {
+                $label = 'return ' . $this->prettyPrint($stmt->expr);
+            }
+
             $nodeId = $this->addNode($label, 'box');
             $this->addEdge($entryId, $nodeId, '', 'solid');
             $this->addEdge($nodeId, $this->exitId, 'return', 'solid');
@@ -233,7 +238,11 @@ final class AcpathControlFlowGraph
             // Label the edge from condition to else-branch
             $this->labelLastEdgeFrom($condId, 'false');
 
-            return $this->hasIncomingEdges($mergeId) ? $mergeId : null;
+            if (!$this->hasIncomingEdges($mergeId)) {
+                return null;
+            }
+
+            return $mergeId;
         }
 
         // Then branch
@@ -257,7 +266,11 @@ final class AcpathControlFlowGraph
             $this->addEdge($condId, $mergeId, 'false', 'solid');
         }
 
-        return $this->hasIncomingEdges($mergeId) ? $mergeId : null;
+        if (!$this->hasIncomingEdges($mergeId)) {
+            return null;
+        }
+
+        return $mergeId;
     }
 
     private function buildWhile(While_ $stmt, int $entryId): int
@@ -403,10 +416,11 @@ final class AcpathControlFlowGraph
         $fallthrough = null;
 
         foreach ($stmt->cases as $case) {
-            $caseLabel = $case->cond === null ? 'default' : 'case ' . $this->prettyPrint($case->cond);
-
             if ($case->cond === null) {
+                $caseLabel  = 'default';
                 $hasDefault = true;
+            } else {
+                $caseLabel = 'case ' . $this->prettyPrint($case->cond);
             }
 
             $caseEntryId = $this->addNode('', 'point');
@@ -473,7 +487,11 @@ final class AcpathControlFlowGraph
             return null;
         }
 
-        return $this->hasIncomingEdges($mergeId) ? $mergeId : null;
+        if (!$this->hasIncomingEdges($mergeId)) {
+            return null;
+        }
+
+        return $mergeId;
     }
 
     private function addNode(string $label, string $shape): int
